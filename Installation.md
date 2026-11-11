@@ -27,7 +27,9 @@ TZ=Europe/Moscow
 docker compose up -d
 ```
 
-На Windows используйте `gradlew.bat`.
+На Windows используйте `gradlew.bat`. После сборки разместите JAR как `torrent-manager.jar` в каталоге `APP_DIR`.
+
+Для Portainer и OMV используйте [пример Stack](https://github.com/ignatiev-free/torrent-manager/blob/main/deploy/compose.omv.yaml). Подставьте адрес своей Docker VM, подготовьте каталоги приложения и постоянного состояния, затем подключите существующие тома OMV только для чтения. В разделе «Подключения и диски» сопоставьте каждый путь внутри менеджера с префиксом пути внутри qBittorrent.
 
 ## Каталоги
 
@@ -53,12 +55,6 @@ GET http://nas-host:8091/actuator/health
 
 ## Переход в боевой режим
 
-После проверки dry-run измените:
-
-```dotenv
-TORRENT_MANAGER_DRY_RUN=false
-```
-
-Перезапустите только Torrent Manager. qBittorrent останавливать не требуется.
+После проверки снимите флажок «Режим наблюдения» в настройках панели и сохраните изменения. Менеджер начнёт применять правила со следующего цикла.
 
 Полный перечень параметров: [[Configuration]]. Безопасное обновление: [[Backup and rollback]].

@@ -45,15 +45,20 @@
     - Torrent Manager:
         icon: mdi-download-circle
         description: Автоматизация загрузок
-        server: my-docker
-        container: torrent-manager
+        href: http://nas-host:8091/
 
     - Отчёт Torrent Manager:
         icon: mdi-email-fast-outline
         href: http://nas-host:8091/reports
-        description: Сформировать и отправить отчёт
+        description: Внеплановая статистика загрузок
+        widget:
+          type: iframe
+          name: torrent-manager-report
+          src: http://nas-host:8091/reports?embed=1
+          classes: h-32
+          allowScrolling: no
 ```
 
-Токен ручного отчёта не добавляется в Homepage. Пользователь вводит его на странице `/reports`.
+Открытие и обновление Homepage запрашивают только статус. Отчёт отправляется по кнопке внутри карточки. Браузеру нужен прямой доступ к адресу менеджера.
 
 После сохранения Homepage обычно перечитывает YAML автоматически. Проверьте HTTP 200 и отсутствие YAML errors в логах контейнера.
